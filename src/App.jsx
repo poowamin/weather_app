@@ -54,7 +54,7 @@ function App() {
       <h1>Welcome to React</h1>
       <h2>Weather Today</h2>
 
-      <div>
+      <section className="roundbox">
         <input
           type="text"
           placeholder="Enter city name"
@@ -66,13 +66,13 @@ function App() {
         {loading && <p>Loading...</p>}
         {error && <p style={{ color: "red" }}>Error: {error}</p>}
         {weather && (
-          <div>
+          <section>
             <h3>{weather.name}</h3>
             <p>Temperature: {weather.main.temp}°C</p>
             <p>Description: {weather.weather[0].description}</p>
-          </div>
+          </section>
         )}
-      </div>
+      </section>
     </div>
   );
 }
