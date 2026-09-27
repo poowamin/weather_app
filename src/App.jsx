@@ -50,30 +50,34 @@ function App() {
   };
 
   return (
-    <div>
-      <h1>Welcome to React</h1>
-      <h2>Weather Today</h2>
+    <main className="weather-app">
+      <h1 className="page-heading">Weather Today</h1>
+      <p className="page-subtitle">A simple look at the weather in your city.</p>
 
-      <section className="roundbox">
-        <input
-          type="text"
-          placeholder="Enter city name"
-          value={city}
-          onChange={(e) => setCity(e.target.value)}
-          onKeyPress={handleKeyPress}
-        />
-        <button onClick={handleSearch}>Search</button>
-        {loading && <p>Loading...</p>}
-        {error && <p style={{ color: "red" }}>Error: {error}</p>}
+      <section className="weather-card" aria-label="City weather search">
+        <div className="search-row">
+          <input
+            className="city-input"
+            type="text"
+            placeholder="Enter a city"
+            aria-label="City name"
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            onKeyPress={handleKeyPress}
+          />
+          <button className="search-button" onClick={handleSearch}>Search</button>
+        </div>
+        {loading && <p className="status-message" role="status">Loading weather...</p>}
+        {error && <p className="status-message error-message" role="alert">{error}</p>}
         {weather && (
-          <section>
-            <h3>{weather.name}</h3>
-            <p>Temperature: {weather.main.temp}°C</p>
-            <p>Description: {weather.weather[0].description}</p>
+          <section className="weather-result" aria-live="polite">
+            <h2 className="city-name">{weather.name}</h2>
+            <p className="temperature">{Math.round(weather.main.temp)}°C</p>
+            <p className="weather-description">{weather.weather[0].description}</p>
           </section>
         )}
       </section>
-    </div>
+    </main>
   );
 }
 
